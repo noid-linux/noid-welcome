@@ -58,6 +58,19 @@ template $StackPageGetSoftware: Box {
 			}
 
 			ColumnViewColumn {
+				title: _("version");
+
+				factory: BuilderListItemFactory {
+					template ListItem {
+						child: Label {
+							halign: start;
+							label: bind template.item as <$PackageObject>.version;
+						};
+					}
+				};
+			}
+
+			ColumnViewColumn {
 				title: _("short_desc");
 
 				factory: BuilderListItemFactory {

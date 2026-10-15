@@ -18,6 +18,9 @@ pub struct PackageObject {
 
     #[property(get, set)]
     short_desc: RefCell<String>,
+
+    #[property(get, set)]
+    version: RefCell<String>,
 }
 
 #[glib::object_subclass]
