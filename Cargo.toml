@@ -1,6 +1,6 @@
 [package]
 name = "noid-welcome"
-version = "0.3.4"
+version = "0.3.5"
 authors = ["Naz <ndpm13@ch-naseem.com>"]
 edition = "2024"
 description = "Noid Linux Welcome Screen"
