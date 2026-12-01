@@ -7,7 +7,7 @@ use std::{ffi::OsStr, sync::LazyLock};
 
 use gio::glib::subclass::Signal;
 
-use crate::{util::read_line_utf8_async_to_buffer, window::Window};
+use crate::{spawn, spawn_tokio, util::read_line_utf8_async_to_buffer, window::Window};
 
 use super::*;
 
@@ -134,11 +134,11 @@ impl ObjectImpl for StackPageGetSoftware {
     fn constructed(&self) {
         self.parent_constructed();
 
-        gtk::glib::MainContext::default().spawn_local(glib::clone!(
+        spawn!(glib::clone!(
             #[weak(rename_to = imp)]
             self,
             async move {
-                let mut main_index = crate::RUNTIME.spawn(async move {
+                let mut main_index = spawn_tokio!(async move {
                     reqwest::get(
                         "https://github.com/noid-linux/xbps-repo/releases/download/main/main.txt",
                     )
@@ -151,7 +151,7 @@ impl ObjectImpl for StackPageGetSoftware {
                 .await
                 .expect("something went wrong :/");
 
-                let nonfree_index = crate::RUNTIME.spawn(async move {
+                let nonfree_index = spawn_tokio!(async move {
                     reqwest::get(
                         "https://github.com/noid-linux/xbps-repo/releases/download/nonfree/nonfree.txt",
                     )
